@@ -51,8 +51,10 @@ Sitemap: https://www.example.com/sitemap.xml
 
 1. **`html_handling`（默认常剥 `.html`）**  
    - `page.html` 可能 307 → `/page`  
-   - **GSC HTML 验证文件** `google….html` 也可能被改写，导致验证失败  
-   - 处理：验证期间改 `wrangler.jsonc` 的 `assets.html_handling` 为 `"none"`，或改用 DNS/meta 验证；并统一 sitemap/canonical 与真实落地 URL
+   - **规范：对外 URL 一律无后缀**；部署前就把 sitemap / canonical / 内链写成无 `.html`（见 deploy skill §1.4）  
+   - **GSC HTML 验证文件** `google….html` 也可能被改写 → 优先 DNS/meta 验证，或临时 `html_handling: "none"` 仅用于验证  
+   - **不要**长期使用 `html_handling: "none"` 同时又宣称无后缀规范  
+   - 并统一 sitemap/canonical 与真实落地 URL
 
 2. **Custom Domain + apex 跳转**  
    - www 绑 Worker；apex 用占位 A（如 `192.0.2.0` Proxied）+ Redirect Rule  

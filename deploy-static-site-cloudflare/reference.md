@@ -13,6 +13,7 @@
   "assets": {
     "directory": ".",
     "not_found_handling": "404-page"
+    // Do NOT set html_handling: "none" — public URLs are extensionless.
   }
 }
 ```
@@ -22,7 +23,18 @@
 - `name` 必须与 Cloudflare 上的 Worker 项目名一致（例：`kakar-app-www`）
 - 纯静态站**不要**设 `main`（无 Worker 脚本）
 - `not_found_handling: "404-page"` 会返回最近的 `404.html`
+- **公开规范 URL 使用无 `.html` 后缀**（sitemap / canonical / 内链一致）；磁盘文件仍可以是 `.html`
 - `compatibility_date` 用部署当日附近日期即可
+
+## 公开 URL（扩展名）检查清单
+
+部署前确认：
+
+- [ ] sitemap `<loc>` 无 `.html`
+- [ ] 各页 canonical / og:url / schema 主实体 URL 无 `.html`
+- [ ] 站内链接指向无后缀路径
+- [ ] 未设置 `html_handling: "none"`
+- [ ] GSC 仍提交 `https://www.…/sitemap.xml`（路径不变）
 
 ## .assetsignore
 

@@ -5,21 +5,20 @@
 ## 已具备
 
 - 规范域：`https://www.kakar.app/`；`kakar.app` → www 301
+- **公开 URL：无 `.html` 后缀**（sitemap / canonical / 内链对齐 Workers 默认 HTML 处理）
 - 首页：title、description、canonical、OG/Twitter、`MobileApplication` + `FAQPage` JSON-LD
 - 博客 Round 1：3 文 + `/blog/`；Article + FAQ schema；canonical
-- `sitemap.xml`、`robots.txt`（含 Disallow 旧页与 `/tools/`）
+- `sitemap.xml`、`robots.txt`（含 Disallow 旧页与 `/tools/`；旧页带/不带 `.html` 均 Disallow）
 - 页脚/导航 Journal 内链；文章互链与下载 CTA（平台分流 + 双徽章）
 - GA4：`G-XNXH72D7Z8` 已加入公开页 gtag
-- GSC 验证文件：`googlef9899d256dce4971.html`（注意 Workers 可能 307 剥 `.html`）
+- GSC：属性已添加且页面可收录；地图 URL 仍为 `https://www.kakar.app/sitemap.xml`
 
 ## 常见待办（运营 + 技术）
 
 | 优先级 | 项 |
 |--------|-----|
-| P0 | GSC 验证 www 属性；提交 sitemap；关键 URL 请求索引 |
-| P0 | 若验证失败：处理 `html_handling` 或改 DNS/meta 验证 |
-| P1 | 统一 `.html` vs 无扩展名 URL（sitemap/canonical/真实跳转） |
 | P1 | GA 实时确认；可选商店点击事件 |
+| P1 | 首页补全 twitter:title / description（可选） |
 | P2 | 博客 Round 2；外链：评测/PR/可引用资产 |
 | P2 | 监测 Cloudflare 改写后的 robots 是否仍含 Sitemap 行 |
 

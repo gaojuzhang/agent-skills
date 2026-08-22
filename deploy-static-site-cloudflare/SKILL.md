@@ -101,6 +101,23 @@ Task Progress:
 **为何必须提交 `wrangler.jsonc`：**  
 无配置时 CI 里 `npx wrangler deploy` 会走交互 setup，把整个仓库当 assets；`bun/npm install` 装上的 `node_modules/workerd`（~144MiB）会触发 **Asset too large（单文件 > 25 MiB）**。Pages 会自动排除 `node_modules`；Workers **不会**，必须靠 `.assetsignore`。
 
+### 1.4 公开 URL 规范：无 `.html` 后缀（必做，部署前完成）
+
+Workers Static Assets **默认**会把 `page.html` 转到无后缀路径（常见 307 → `/page`）。规范做法是**一开始就按无后缀建设**，避免 sitemap/canonical 与最终地址分裂、事后再改。
+
+| 规则 | 做法 |
+|------|------|
+| 磁盘文件 | 仍可为 `page.html`（不必改文件名） |
+| **对外规范 URL** | **不带** `.html`，如 `/blog/my-post`、`/privacy-policy` |
+| `sitemap.xml` 的 `<loc>` | 只用无后缀 URL |
+| `rel=canonical` / `og:url` / JSON-LD | 与 sitemap 一致（无后缀） |
+| 站内 `<a href>` | 链到无后缀（本地预览服务器需能解析，见下） |
+| `wrangler.jsonc` | **不要**设 `html_handling: "none"`（那会强制保留 `.html`，与本规范冲突） |
+| GSC 站点地图提交地址 | 仍是 `https://www.example.com/sitemap.xml`（改的是文件**内容**，不是地图 URL） |
+| `robots.txt` Disallow | 旧页同时写带/不带 `.html` 两种路径更稳 |
+
+本地 `server.js`：无扩展名请求失败时回退读取 `path + '.html'`，与线上行为对齐。
+
 推送到生产分支后进入步骤 2。
 
 ---
@@ -125,6 +142,7 @@ Agent 无 Token 时，指导用户在 Dashboard 操作：
 | `error occurred while fetching repository` | 检查 GitHub Cloudflare App 仓库权限；分支是否存在 |
 | `Asset too large` / `workerd` | 确认步骤 1.3 已推送；Retry |
 | 构建仍指向错误分支 | Settings → Builds → Production branch |
+| 线上最终 URL 无后缀但 sitemap 仍带 `.html` | 违反 §1.4；部署前改 sitemap/canonical/内链，勿设 `html_handling: "none"` |
 
 ### 步骤 2 验收
 
