@@ -1,0 +1,4 @@
+interface:
+  display_name: "免费工具站开发与上线"
+  short_description: "规划和验收免登录工具站的隐私、协议、多语言 SEO、统计与广告接入"
+  default_prompt: "请使用 $free-tool-site-launch 检查当前免费工具站，按现有证据生成发布清单和待办，先不执行部署或提交。"

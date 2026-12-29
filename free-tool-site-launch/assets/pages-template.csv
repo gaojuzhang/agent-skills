@@ -1,0 +1,4 @@
+group_id,语言,规范URL,搜索意图,核心动作,标题,示例与限制,站内来源路径,预期HTTP,robots,进Sitemap,对应语言组,x-default,可投广告,负责人,证据与日期
+generator,en,https://example.com/generator/,制作透明字图,请求导出,Transparent Text Generator,重音字符与透明背景示例,/,200,index,是,generator,https://example.com/generator/,否,示例待替换,待验
+generator,zh-Hans,https://example.com/zh-hans/generator/,制作透明字图,请求导出,透明文字图片生成器,中文字形与背景示例,/zh-hans/,200,index,是,generator,https://example.com/generator/,否,示例待替换,待验
+privacy,en,https://example.com/privacy/,查看隐私与控制,更改授权,Privacy and choices,实际数据用途与撤回入口,全站页脚,200,noindex,否,不适用,不适用,否,示例待替换,待验
